@@ -34,4 +34,15 @@ assert claude["skills"] == manifest["skills"], "hosts must share one skill folde
 assert json.loads((root / claude["mcpServers"]).read_text()) == {"mcpServers": {name: {
     "type": "http", "url": "https://jobs.rqmtechnologies.com/mcp/plugins/quantum"}}}
 assert claude["privacyPolicyUrl"].endswith("/PRIVACY.md")
-print(name, manifest["version"], "package checks passed (Claude + Cursor)")
+codex = json.loads((root / ".codex-plugin/plugin.json").read_text())
+assert codex["name"] == name and codex["version"] == manifest["version"], "host versions must match"
+assert codex["skills"] == manifest["skills"] and codex["mcpServers"] == claude["mcpServers"]
+ui = codex["interface"]
+for key in ("displayName", "shortDescription", "longDescription", "developerName", "category", "capabilities",
+            "composerIcon", "logo", "websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
+    assert key in ui, key
+assert len(ui["displayName"]) <= 30 and len(ui["shortDescription"]) <= 30
+for icon in (ui["composerIcon"], ui["logo"]):
+    assert (root / icon).is_file(), icon
+assert not re.search(r"\b(Claude|Cursor|ChatGPT|Codex)\b", skill), "shared skill must stay host-neutral"
+print(name, manifest["version"], "package checks passed (Claude + Cursor + OpenAI)")
