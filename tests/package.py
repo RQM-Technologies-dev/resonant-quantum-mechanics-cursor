@@ -28,4 +28,10 @@ for file in ("README.md", "PRIVACY.md", "REVIEWER.md", "LICENSE", "NOTICE"):
     for link in re.findall(r"\]\(([^)]+)\)", (root / file).read_text()):
         if not link.startswith(("https://", "mailto:")):
             assert (root / link).is_file(), link
-print(name, manifest["version"], "package checks passed")
+claude = json.loads((root / ".claude-plugin/plugin.json").read_text())
+assert claude["name"] == name and claude["version"] == manifest["version"], "host versions must match"
+assert claude["skills"] == manifest["skills"], "hosts must share one skill folder"
+assert json.loads((root / claude["mcpServers"]).read_text()) == {"mcpServers": {name: {
+    "type": "http", "url": "https://jobs.rqmtechnologies.com/mcp/plugins/quantum"}}}
+assert claude["privacyPolicyUrl"].endswith("/PRIVACY.md")
+print(name, manifest["version"], "package checks passed (Claude + Cursor)")

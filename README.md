@@ -1,14 +1,18 @@
 <img src="assets/icon.png" alt="RQM" width="88">
 
-# Resonant Quantum Mechanics for Cursor
+# Resonant Quantum Mechanics for Claude and Cursor
 
-Explore a quantum circuit from your editor. Ask why gate order changes a measurement, inspect a Bell pair, or prepare a hardware experiment with a price you can review before spending.
+Explore a quantum circuit from Claude or your editor. One skill and one RQM server back both hosts, so an update here reaches each of them. Ask why gate order changes a measurement, inspect a Bell pair, or prepare a hardware experiment with a price you can review before spending.
 
 **Free after connection** · Lessons, resource search, OpenQASM 3 explanations, supported ideal-state analysis and modeled coherent-error audits.
 
-**Prepaid through RQM** · Simulation, circuit assurance, compilation, verified optimization and eligible Amazon Braket hardware workflows. Availability depends on the account, device and current service conditions. Cursor subscriptions do not include RQM credits.
+**Prepaid through RQM** · Simulation, circuit assurance, compilation, verified optimization and eligible Amazon Braket hardware workflows. Availability depends on the account, device and current service conditions. Claude and Cursor subscriptions do not include RQM credits.
 
-## Connect
+## Connect in Claude
+
+Add **Resonant Quantum Mechanics** from the Claude plugin directory, then sign in to your RQM account when Claude asks. The connection and its scopes are defined in [.mcp.json](.mcp.json). Never paste credentials into chat.
+
+## Connect in Cursor
 
 1. Clone this repository. For a temporary local session with the Cursor CLI, run the commands below. For desktop testing, place the repository in `~/.cursor/plugins/local/resonant-quantum-mechanics` and reload Cursor. Preserve any existing installation and use a single connection for this server.
 2. In a local chat, connect **resonant-quantum-mechanics**. Sign in to the intended RQM account through Cursor. Review the requested scopes in [mcp.json](mcp.json) for job reads, job execution and balance reads. Never paste credentials into chat.
